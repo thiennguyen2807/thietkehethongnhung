@@ -1,0 +1,26 @@
+22:36:00 **** Incremental Build of configuration Debug for project Caesar_Platform ****
+make all 
+'Building file: ../src/helloworld.c'
+'Invoking: MicroBlaze gcc compiler'
+mb-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/helloworld.o" -IC:/vivado/nhungcuoiki/design_2_wrapper/export/design_2_wrapper/sw/design_2_wrapper/standalone_microblaze_0/bspinclude/include -mlittle-endian -mcpu=v11.0 -mxl-soft-mul -Wl,--no-relax -ffunction-sections -fdata-sections -MMD -MP -MF"src/helloworld.d" -MT"src/helloworld.o" -o "src/helloworld.o" "../src/helloworld.c"
+'Finished building: ../src/helloworld.c'
+' '
+'Building file: ../src/platform.c'
+'Invoking: MicroBlaze gcc compiler'
+mb-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/platform.o" -IC:/vivado/nhungcuoiki/design_2_wrapper/export/design_2_wrapper/sw/design_2_wrapper/standalone_microblaze_0/bspinclude/include -mlittle-endian -mcpu=v11.0 -mxl-soft-mul -Wl,--no-relax -ffunction-sections -fdata-sections -MMD -MP -MF"src/platform.d" -MT"src/platform.o" -o "src/platform.o" "../src/platform.c"
+'Finished building: ../src/platform.c'
+' '
+'Building target: Caesar_Platform.elf'
+'Invoking: MicroBlaze gcc linker'
+mb-gcc -Wl,-T -Wl,../src/lscript.ld -LC:/vivado/nhungcuoiki/design_2_wrapper/export/design_2_wrapper/sw/design_2_wrapper/standalone_microblaze_0/bsplib/lib -mlittle-endian -mcpu=v11.0 -mxl-soft-mul -Wl,--no-relax -Wl,--gc-sections -o "Caesar_Platform.elf"  ./src/helloworld.o ./src/platform.o   -Wl,--start-group,-lxil,-lgcc,-lc,--end-group
+'Finished building target: Caesar_Platform.elf'
+' '
+'Invoking: MicroBlaze Print Size'
+mb-size Caesar_Platform.elf  |tee "Caesar_Platform.elf.size"
+   text	   data	    bss	    dec	    hex	filename
+   7832	    268	   3116	  11216	   2bd0	Caesar_Platform.elf
+'Finished building: Caesar_Platform.elf.size'
+' '
+
+22:36:02 Build Finished (took 1s.443ms)
+

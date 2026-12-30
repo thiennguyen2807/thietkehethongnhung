@@ -1,0 +1,8 @@
+# compile vhdl design source files
+vhdl xil_defaultlib  \
+"../../../../Caesar_Project.ip_user_files/bd/design_1/ipshared/967b/hdl/caesar_ip_v1_0_S00_AXI.vhd" \
+"../../../../Caesar_Project.ip_user_files/bd/design_1/ipshared/967b/hdl/caesar_ip_v1_0.vhd" \
+"../../../../Caesar_Project.ip_user_files/bd/design_1/ip/design_1_caesar_ip_0_0/sim/design_1_caesar_ip_0_0.vhd" \
+
+# Do not sort compile order
+nosort

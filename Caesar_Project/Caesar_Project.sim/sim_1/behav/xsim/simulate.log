@@ -1,0 +1,13 @@
+Time resolution is 1 ps
+XilinxAXIVIP: Found at Path: caesar_ip_tb.DUT.design_1_i.axi_vip_0.inst
+PASS 1: ABCD N=3 decode=0 -> DEFG (44454647)
+PASS 2: WXYZ N=3 decode=0 -> ZABC (5a414243)
+PASS 3: azAZ N=1 decode=0 -> baBA (62614241)
+PASS 4: A1@Z N=3 decode=0 -> D1@C (44314043)
+PASS 5: DEFG N=3 decode=1 -> ABCD (41424344)
+PASS 6: ZABC N=3 decode=1 -> WXYZ (5758595a)
+PASS 7: Az09 N=0 decode=0 -> Az09 (417a3039)
+PASS 8: AaZz N=25 decode=0 -> ZzYy (5a7a5979)
+ALL PASS: 8/8
+Executing Axi4 End Of Simulation checks
+$finish called at time : 3445 ns : File "C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.srcs/sim_1/imports/Downloads/caesar_ip_tb.sv" Line 72

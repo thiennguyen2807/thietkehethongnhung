@@ -1,0 +1,21 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "Default View_ScaleFactor":"1.0",
+   "Default View_TopLeft":"-336,-394",
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 7.0r6  2020-01-29 bk=1.5227 VDI=41 GEI=36 GUI=JA:10.0 non-TLS
+#  -string -flagsOSRD
+preplace port port-id_aclk_0 -pg 1 -lvl 0 -x -10 -y -160 -defaultsOSRD
+preplace port port-id_aresetn_0 -pg 1 -lvl 0 -x -10 -y -140 -defaultsOSRD
+preplace inst axi_vip_0 -pg 1 -lvl 1 -x 110 -y -150 -defaultsOSRD
+preplace inst caesar_ip_0 -pg 1 -lvl 2 -x 420 -y -140 -defaultsOSRD
+preplace netloc aclk_0_1 1 0 2 10 -220 220
+preplace netloc aresetn_0_1 1 0 2 10 -80 210
+preplace netloc axi_vip_0_M_AXI 1 1 1 210 -160n
+levelinfo -pg 1 -10 110 420 610
+pagesize -pg 1 -db -bbox -sgen -130 -470 610 160
+"
+}
+{
+   "da_axi4_cnt":"1"
+}

@@ -1,0 +1,158 @@
+#-----------------------------------------------------------
+# Vivado v2022.2 (64-bit)
+# SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+# IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+# Start of session at: Mon Dec 21 22:32:50 2026
+# Process ID: 11508
+# Current directory: C:/vivado/nhungcuoiki/Caesar_Project
+# Command line: vivado.exe -gui_launcher_event rodinguilauncherevent21072 C:\vivado\nhungcuoiki\Caesar_Project\Caesar_Project.xpr
+# Log file: C:/vivado/nhungcuoiki/Caesar_Project/vivado.log
+# Journal file: C:/vivado/nhungcuoiki/Caesar_Project\vivado.jou
+# Running On: LAPTOP-589BB4H9, OS: Windows, CPU Frequency: 2296 MHz, CPU Physical cores: 12, Host memory: 12698 MB
+#-----------------------------------------------------------
+start_gui
+open_project C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.xpr
+update_compile_order -fileset sources_1
+open_bd_design {C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.srcs/sources_1/bd/design_1/design_1.bd}
+startgroup
+create_bd_cell -type ip -vlnv xilinx.com:user:caesar_ip:1.0 caesar_ip_0
+endgroup
+startgroup
+create_bd_cell -type ip -vlnv xilinx.com:ip:axi_vip:1.1 axi_vip_0
+endgroup
+set_property location {0.5 23 -172} [get_bd_cells axi_vip_0]
+set_property location {2 319 -137} [get_bd_cells caesar_ip_0]
+set_property -dict [list CONFIG.PROTOCOL.VALUE_SRC USER] [get_bd_cells axi_vip_0]
+set_property -dict [list \
+  CONFIG.INTERFACE_MODE {MASTER} \
+  CONFIG.PROTOCOL {AXI4LITE} \
+] [get_bd_cells axi_vip_0]
+apply_bd_automation -rule xilinx.com:bd_rule:axi4 -config { Clk_master {Auto} Clk_slave {Auto} Clk_xbar {Auto} Master {/axi_vip_0/M_AXI} Slave {/caesar_ip_0/S00_AXI} ddr_seg {Auto} intc_ip {New AXI Interconnect} master_apm {0}}  [get_bd_intf_pins caesar_ip_0/S00_AXI]
+startgroup
+delete_bd_objs [get_bd_intf_nets axi_vip_0_M_AXI] [get_bd_cells axi_vip_0]
+delete_bd_objs [get_bd_intf_nets axi_vip_0_axi_periph_M00_AXI] [get_bd_cells axi_vip_0_axi_periph]
+endgroup
+delete_bd_objs [get_bd_nets clk_wiz_locked] [get_bd_nets rst_clk_wiz_100M_peripheral_aresetn] [get_bd_cells rst_clk_wiz_100M]
+set_property location {1 110 -116} [get_bd_cells clk_wiz]
+set_property location {1 115 -137} [get_bd_cells clk_wiz]
+set_property location {1 120 -125} [get_bd_cells clk_wiz]
+delete_bd_objs [get_bd_nets clk_wiz_clk_out1]
+set_property location {1 111 -143} [get_bd_cells clk_wiz]
+delete_bd_objs [get_bd_cells clk_wiz]
+startgroup
+create_bd_cell -type ip -vlnv xilinx.com:ip:axi_vip:1.1 axi_vip_0
+endgroup
+set_property location {1 41 -151} [get_bd_cells axi_vip_0]
+set_property -dict [list CONFIG.PROTOCOL.VALUE_SRC USER] [get_bd_cells axi_vip_0]
+set_property -dict [list \
+  CONFIG.INTERFACE_MODE {MASTER} \
+  CONFIG.PROTOCOL {AXI4LITE} \
+] [get_bd_cells axi_vip_0]
+set_property location {1 107 -130} [get_bd_cells axi_vip_0]
+connect_bd_intf_net [get_bd_intf_pins axi_vip_0/M_AXI] [get_bd_intf_pins caesar_ip_0/S00_AXI]
+set_property location {1 99 -148} [get_bd_cells axi_vip_0]
+startgroup
+make_bd_pins_external  [get_bd_pins axi_vip_0/aclk]
+endgroup
+connect_bd_net [get_bd_ports aclk_0] [get_bd_pins caesar_ip_0/s00_axi_aclk]
+startgroup
+make_bd_pins_external  [get_bd_pins caesar_ip_0/s00_axi_aresetn]
+endgroup
+delete_bd_objs [get_bd_nets s00_axi_aresetn_0_1]
+delete_bd_objs [get_bd_ports s00_axi_aresetn_0]
+startgroup
+make_bd_pins_external  [get_bd_pins axi_vip_0/aresetn]
+endgroup
+connect_bd_net [get_bd_ports aresetn_0] [get_bd_pins caesar_ip_0/s00_axi_aresetn]
+save_bd_design
+assign_bd_address
+validate_bd_design
+save_bd_design
+generate_target all [get_files  C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.srcs/sources_1/bd/design_1/design_1.bd]
+catch { config_ip_cache -export [get_ips -all design_1_caesar_ip_0_0] }
+catch { config_ip_cache -export [get_ips -all design_1_axi_vip_0_1] }
+export_ip_user_files -of_objects [get_files C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.srcs/sources_1/bd/design_1/design_1.bd] -no_script -sync -force -quiet
+create_ip_run [get_files -of_objects [get_fileset sources_1] C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.srcs/sources_1/bd/design_1/design_1.bd]
+launch_runs design_1_caesar_ip_0_0_synth_1 design_1_axi_vip_0_1_synth_1 -jobs 12
+wait_on_run design_1_caesar_ip_0_0_synth_1
+wait_on_run design_1_axi_vip_0_1_synth_1
+export_simulation -of_objects [get_files C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.srcs/sources_1/bd/design_1/design_1.bd] -directory C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.ip_user_files/sim_scripts -ip_user_files_dir C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.ip_user_files -ipstatic_source_dir C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.ip_user_files/ipstatic -lib_map_path [list {modelsim=C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.cache/compile_simlib/modelsim} {questa=C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.cache/compile_simlib/questa} {riviera=C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.cache/compile_simlib/riviera} {activehdl=C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.cache/compile_simlib/activehdl}] -use_ip_compiled_libs -force -quiet
+make_wrapper -files [get_files C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.srcs/sources_1/bd/design_1/design_1.bd] -top
+add_files -norecurse c:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.gen/sources_1/bd/design_1/hdl/design_1_wrapper.vhd
+set_property target_language Verilog [current_project]
+set_property dataflow_viewer_settings "min_width=16"   [current_fileset]
+export_ip_user_files -of_objects  [get_files c:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.gen/sources_1/bd/design_1/hdl/design_1_wrapper.vhd] -no_script -reset -force -quiet
+remove_files  c:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.gen/sources_1/bd/design_1/hdl/design_1_wrapper.vhd
+make_wrapper -files [get_files C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.srcs/sources_1/bd/design_1/design_1.bd] -top
+add_files -norecurse c:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.gen/sources_1/bd/design_1/hdl/design_1_wrapper.v
+set_property SOURCE_SET sources_1 [get_filesets sim_1]
+import_files -fileset sim_1 -norecurse {{C:/Users/Ngoc Thien/Downloads/caesar_ip_tb.sv}}
+update_compile_order -fileset sim_1
+update_compile_order -fileset sim_1
+update_compile_order -fileset sources_1
+update_compile_order -fileset sim_1
+generate_target Simulation [get_files C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.srcs/sources_1/bd/design_1/design_1.bd]
+export_ip_user_files -of_objects [get_files C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.srcs/sources_1/bd/design_1/design_1.bd] -no_script -sync -force -quiet
+export_simulation -of_objects [get_files C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.srcs/sources_1/bd/design_1/design_1.bd] -directory C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.ip_user_files/sim_scripts -ip_user_files_dir C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.ip_user_files -ipstatic_source_dir C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.ip_user_files/ipstatic -lib_map_path [list {modelsim=C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.cache/compile_simlib/modelsim} {questa=C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.cache/compile_simlib/questa} {riviera=C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.cache/compile_simlib/riviera} {activehdl=C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.cache/compile_simlib/activehdl}] -use_ip_compiled_libs -force -quiet
+launch_simulation
+source caesar_ip_tb.tcl
+close_sim
+launch_simulation
+source caesar_ip_tb.tcl
+run all
+close_sim
+close_sim -force
+ipx::edit_ip_in_project -upgrade true -name caesar_ip_v1_0_project -directory C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.tmp/caesar_ip_v1_0_project c:/vivado/nhungcuoiki/ip_repo/caesar_ip_1_0/component.xml
+update_compile_order -fileset sources_1
+set_property core_revision 3 [ipx::current_core]
+ipx::update_source_project_archive -component [ipx::current_core]
+ipx::create_xgui_files [ipx::current_core]
+ipx::update_checksums [ipx::current_core]
+ipx::check_integrity [ipx::current_core]
+ipx::save_core [ipx::current_core]
+ipx::move_temp_component_back -component [ipx::current_core]
+close_project -delete
+update_ip_catalog -rebuild -repo_path c:/vivado/nhungcuoiki/ip_repo/caesar_ip_1_0
+report_ip_status -name ip_status 
+upgrade_ip -vlnv xilinx.com:user:caesar_ip:1.0 [get_ips  design_1_caesar_ip_0_0] -log ip_upgrade.log
+export_ip_user_files -of_objects [get_ips design_1_caesar_ip_0_0] -no_script -sync -force -quiet
+generate_target all [get_files  C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.srcs/sources_1/bd/design_1/design_1.bd]
+catch { config_ip_cache -export [get_ips -all design_1_caesar_ip_0_0] }
+catch { config_ip_cache -export [get_ips -all design_1_axi_vip_0_1] }
+export_ip_user_files -of_objects [get_files C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.srcs/sources_1/bd/design_1/design_1.bd] -no_script -sync -force -quiet
+create_ip_run [get_files -of_objects [get_fileset sources_1] C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.srcs/sources_1/bd/design_1/design_1.bd]
+launch_runs design_1_axi_vip_0_1_synth_1 design_1_caesar_ip_0_0_synth_1 -jobs 12
+wait_on_run design_1_axi_vip_0_1_synth_1
+wait_on_run design_1_caesar_ip_0_0_synth_1
+export_simulation -of_objects [get_files C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.srcs/sources_1/bd/design_1/design_1.bd] -directory C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.ip_user_files/sim_scripts -ip_user_files_dir C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.ip_user_files -ipstatic_source_dir C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.ip_user_files/ipstatic -lib_map_path [list {modelsim=C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.cache/compile_simlib/modelsim} {questa=C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.cache/compile_simlib/questa} {riviera=C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.cache/compile_simlib/riviera} {activehdl=C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.cache/compile_simlib/activehdl}] -use_ip_compiled_libs -force -quiet
+report_ip_status -name ip_status 
+save_bd_design
+generate_target all [get_files  C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.srcs/sources_1/bd/design_1/design_1.bd]
+export_ip_user_files -of_objects [get_files C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.srcs/sources_1/bd/design_1/design_1.bd] -no_script -sync -force -quiet
+create_ip_run [get_files -of_objects [get_fileset sources_1] C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.srcs/sources_1/bd/design_1/design_1.bd]
+export_simulation -of_objects [get_files C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.srcs/sources_1/bd/design_1/design_1.bd] -directory C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.ip_user_files/sim_scripts -ip_user_files_dir C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.ip_user_files -ipstatic_source_dir C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.ip_user_files/ipstatic -lib_map_path [list {modelsim=C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.cache/compile_simlib/modelsim} {questa=C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.cache/compile_simlib/questa} {riviera=C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.cache/compile_simlib/riviera} {activehdl=C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.cache/compile_simlib/activehdl}] -use_ip_compiled_libs -force -quiet
+launch_simulation
+source caesar_ip_tb.tcl
+run all
+ipx::edit_ip_in_project -upgrade true -name caesar_ip_v1_0_project -directory C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.tmp/caesar_ip_v1_0_project c:/vivado/nhungcuoiki/ip_repo/caesar_ip_1_0/component.xml
+update_compile_order -fileset sources_1
+current_project Caesar_Project
+open_bd_design {C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.srcs/sources_1/bd/design_1/design_1.bd}
+open_bd_design {C:/vivado/nhungcuoiki/Caesar_Project/Caesar_Project.srcs/sources_1/bd/design_1/design_1.bd}
+run all
+close_sim
+launch_simulation
+source caesar_ip_tb.tcl
+run all
+current_wave_config {Untitled 4}
+add_wave {{/caesar_ip_tb/DUT/design_1_i/caesar_ip_0/U0/caesar_ip_v1_0_S00_AXI_inst/slv_reg0}} {{/caesar_ip_tb/DUT/design_1_i/caesar_ip_0/U0/caesar_ip_v1_0_S00_AXI_inst/slv_reg1}} {{/caesar_ip_tb/DUT/design_1_i/caesar_ip_0/U0/caesar_ip_v1_0_S00_AXI_inst/slv_reg3}} 
+run all
+current_wave_config {Untitled 4}
+add_wave {{/caesar_ip_tb/DUT/design_1_i/caesar_ip_0/U0/caesar_ip_v1_0_S00_AXI_inst/slv_reg0}} {{/caesar_ip_tb/DUT/design_1_i/caesar_ip_0/U0/caesar_ip_v1_0_S00_AXI_inst/slv_reg1}} {{/caesar_ip_tb/DUT/design_1_i/caesar_ip_0/U0/caesar_ip_v1_0_S00_AXI_inst/slv_reg2}} {{/caesar_ip_tb/DUT/design_1_i/caesar_ip_0/U0/caesar_ip_v1_0_S00_AXI_inst/slv_reg3}} 
+run all
+close_sim
+launch_simulation
+source caesar_ip_tb.tcl
+current_project caesar_ip_v1_0_project
+close_project
+close_sim

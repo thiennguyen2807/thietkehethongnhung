@@ -1,0 +1,26 @@
+2026-12-22T22:36:00.821256400255-22:36:00 **** Incremental Build of configuration Debug for project Caesar_Platform ****
+000-make all 
+000-'Building file: ../src/helloworld.c'
+000-'Invoking: MicroBlaze gcc compiler'
+000-mb-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/helloworld.o" -IC:/vivado/nhungcuoiki/design_2_wrapper/export/design_2_wrapper/sw/design_2_wrapper/standalone_microblaze_0/bspinclude/include -mlittle-endian -mcpu=v11.0 -mxl-soft-mul -Wl,--no-relax -ffunction-sections -fdata-sections -MMD -MP -MF"src/helloworld.d" -MT"src/helloworld.o" -o "src/helloworld.o" "../src/helloworld.c"
+000-'Finished building: ../src/helloworld.c'
+000-' '
+000-'Building file: ../src/platform.c'
+000-'Invoking: MicroBlaze gcc compiler'
+000-mb-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/platform.o" -IC:/vivado/nhungcuoiki/design_2_wrapper/export/design_2_wrapper/sw/design_2_wrapper/standalone_microblaze_0/bspinclude/include -mlittle-endian -mcpu=v11.0 -mxl-soft-mul -Wl,--no-relax -ffunction-sections -fdata-sections -MMD -MP -MF"src/platform.d" -MT"src/platform.o" -o "src/platform.o" "../src/platform.c"
+000-'Finished building: ../src/platform.c'
+000-' '
+000-'Building target: Caesar_Platform.elf'
+000-'Invoking: MicroBlaze gcc linker'
+000-mb-gcc -Wl,-T -Wl,../src/lscript.ld -LC:/vivado/nhungcuoiki/design_2_wrapper/export/design_2_wrapper/sw/design_2_wrapper/standalone_microblaze_0/bsplib/lib -mlittle-endian -mcpu=v11.0 -mxl-soft-mul -Wl,--no-relax -Wl,--gc-sections -o "Caesar_Platform.elf"  ./src/helloworld.o ./src/platform.o   -Wl,--start-group,-lxil,-lgcc,-lc,--end-group
+000-'Finished building target: Caesar_Platform.elf'
+000-' '
+000-'Invoking: MicroBlaze Print Size'
+000-mb-size Caesar_Platform.elf  |tee "Caesar_Platform.elf.size"
+000-   text	   data	    bss	    dec	    hex	filename
+000-   7832	    268	   3116	  11216	   2bd0	Caesar_Platform.elf
+000-'Finished building: Caesar_Platform.elf.size'
+000-' '
+00255-
+22:36:02 Build Finished (took 1s.443ms)
+
